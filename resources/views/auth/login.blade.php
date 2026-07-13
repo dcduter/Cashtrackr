@@ -16,7 +16,7 @@
             placeholder="Email de Registro"
             class="w-full border border-gray-300 p-3 rounded-lg" 
             name="email" 
-            tabindex="1" 
+            tabindex="1"
         />
     </div>
 
