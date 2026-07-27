@@ -30,6 +30,9 @@ Route::post('/auth/register', [RegisterController::class, 'store'] )->name('regi
 // Define la ruta GET '/auth/login' que muestra el formulario de login. Usa el método 'index' de LoginController
 Route::get('/auth/login', [LoginController::class, 'index'])->name('login');
 
+// Define la ruta POST '/auth/login' para recibir los datos del formulario. Usa el método 'store' de LoginController
+Route::post('/auth/login', [LoginController::class, 'store'])->name('login.store');
+
 // Define la ruta GET para verificar el email usando 'id' y 'hash' en la URL
 Route::get('/emai/verify/{id}/{hash}', function(EmailVerificationRequest $request){
 
@@ -49,6 +52,16 @@ Route::get('/emai/verify/', function() {
     return view('auth.verify-email');
 // Solo los usuarios autenticados pueden ver esta ruta
 })->middleware('auth')->name('verification.notice');
+
+/* debe estar autenticado para que se envie el correo de verificacion */
+Route::post('/email/verification-notification', function(Request $request){
+    
+    $request->user()->sendEmailVerificationNotification(); /* se envia el email de verificacion*/
+
+    /* se devuelve y da un mensaje de exito */
+    return back()->with('success', 'Se ha enviado un nuevo correo de verificación');
+    
+})->middleware(['auth', 'throttle:1,1'])->name('vefication.send');
 
 Route::get('/dashboard', function() {
     return view('dashboard');

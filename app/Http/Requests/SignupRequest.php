@@ -21,6 +21,7 @@ class SignupRequest extends FormRequest
             "name.required" => "El nombre es requerido",
             "email.required" => "El email es requerido",
             "email.email" => "El email no es valido",
+            "email.unique" => "El email ya existe",
             "password.required" => "El password es requerido",
             "password.confirmed" => "El password no coincide",
             "password.min" => "El password debe tener al menos 8 caracteres",

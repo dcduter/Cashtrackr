@@ -35,10 +35,7 @@
         </div>
 
         {{-- Directiva Blade: Se ejecuta solo si el controlador devolvió un error para el campo "name" --}}
-        @error("name")
-            {{-- Párrafo en texto rojo que muestra el mensaje de error específico --}}
-            <p class="text-red-500 text-sm">{{ $message }}</p>
-        @enderror
+        <x-input-error field="name" />
 
         {{-- Contenedor para la etiqueta y el input del Email --}}
         <div class="space-y-2">
@@ -56,10 +53,7 @@
         </div>
 
         {{-- Directiva Blade: Se ejecuta solo si el controlador devolvió un error para el campo "email" --}}
-        @error("email")
-            {{-- Muestra el mensaje de error para el correo en texto rojo --}}
-            <p class="text-red-500 text-sm">{{ $message }}</p>
-        @enderror
+        <x-input-error field="email" />
 
         {{-- Contenedor para la etiqueta y el input de la Contraseña --}}
         <div class="space-y-2">
@@ -74,10 +68,7 @@
         </div>
 
         {{-- Directiva Blade: Se ejecuta solo si hay error en la contraseña (ej. muy corta, vacía) --}}
-        @error("password")
-            {{-- Muestra el error de la contraseña en color rojo --}}
-            <p class="text-red-500 text-sm">{{ $message }}</p>
-        @enderror
+        <x-input-error field="password" />
 
         {{-- Contenedor para la etiqueta y el input de Confirmar Contraseña --}}
         <div class="space-y-2">

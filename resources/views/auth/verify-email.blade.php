@@ -16,4 +16,18 @@
 @section('auth-contents')
     {{-- Párrafo que indica al usuario que revise su e-mail para confirmar la cuenta --}}
     <p class="text-3xl mb-4">Tu cuenta fue creada con exito. Confirma tu cuenta, revisa tu e-mail</p>
+
+    @if (session('success'))
+        <x-alert :message="session('success')" />
+    @endif
+
+    <form method="POST" action="{{ route('verification.send') }}">
+        @csrf
+
+      <input type="submit"
+             class="bg-amber-500 w-full text-center mt-5 px-5 py-2 uppercase font-bold cursor-pointer"
+             value="Reenviar correo de verificación"
+      >
+
+    </form>
 @endsection
